@@ -1,31 +1,40 @@
-# Задаие 12
-from collections import Counter
+# Задаие 13
 lines = []
-n = int(input("Сколько строк хотите ввести? "))
+n = int(input("Сколько строчек хотите ввести? "))
 for i in range(n):
     line = input(f"Введите строку {i+1}: ")
     lines.append(line)
 
-# Собираем все символы из строк, чтобы посчитать частоту в "алфавите текста"
-all_text = ''.join(lines)
-alphabet_counter = Counter(all_text)
-
-def max_char_squared_freq(line: str) -> int:
+def quadratic_deviation(line: str) -> float:
     """
-    Возвращает квадрат частоты самого часто встречающегося символа в строке
-    относительно его встречаемости во всём тексте.
+    Вычисляет квадратичное отклонение между наибольшим ASCII-кодом
+    символа и разницей ASCII-кодов зеркально расположенных символов.
     """
     if not line:
-        return 0
-    line_counter = Counter(line)
+        return 0.0
 
-    max_char = max(line_counter, key=lambda c: line_counter[c])  # Находим символ с наибольшей частотой в строке
-    freq_in_alphabet = alphabet_counter[max_char] # Частота этого символа во всём тексте (алфавите)
-    return freq_in_alphabet ** 2 # Квадрат частоты
+    max_ascii = max(ord(c) for c in line)
+    n = len(line)
+    deviations = []
 
-# Сортировка по возрастанию квадрата частоты самого частого символа
-lines_sorted = sorted(lines, key=max_char_squared_freq)
+    for i in range(n // 2):
+        left = ord(line[i])
+        right = ord(line[n - 1 - i])
+        diff = abs(left - right)
+        deviations.append((max_ascii - diff) ** 2)
 
-print("\nСтроки, отсортированные по критерию квадратичной встречаемости:")
+    # Если длина строки нечётная, можно добавить средний символ (или пропустить)
+    if n % 2 == 1:
+        mid = ord(line[n // 2])
+        deviations.append((max_ascii - mid) ** 2)
+
+    # Среднее квадратичное отклонение
+    return sum(deviations) / len(deviations)
+
+# Сортировка строк по возрастанию квадратичного отклонения
+lines_sorted = sorted(lines, key=quadratic_deviation)
+
+# Вывод
+print("\nСтроки, отсортированные по критерию квадратичного отклонения:")
 for line in lines_sorted:
-    print(line, f"(кв. частота: {max_char_squared_freq(line)})")
+    print(line, f"(квадратичное отклонение: {quadratic_deviation(line):.2f})")
