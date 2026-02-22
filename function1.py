@@ -1,6 +1,7 @@
-# Задаие 17
+# Задаие 18
 arr = list(map(int, input("Введите массив через пробел: ").split()))
-a = int(input("Введите начало отрезка (a): "))
-b = int(input("Введите конец отрезка (b): "))
-elements_in_range = [x for x in arr if a <= x <= b]  # Находим элементы, которые принадлежат отрезку [a, b]
-print("Элементы, принадлежащие отрезку:", elements_in_range)
+positives = [x for x in arr if x > 0]  # Разделяем положительные и отрицательные элементы
+negatives = [x for x in arr if x < 0]
+result = positives + negatives  # Объединяем список
+print("Массив с положительными элементами сначала, отрицательными потом:")
+print(result)
