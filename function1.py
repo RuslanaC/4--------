@@ -1,24 +1,38 @@
-# Функция 2
-def max_d(n: int) -> int:
+# Функция 3
+import math
+def smallest_divisor(n: int) -> int:
+    """Возвращает наименьший делитель числа n (кроме 1)."""
+    n = abs(n)
+    if n < 2:
+        return n
+    for i in range(2, n + 1):
+        if n % i == 0:
+            return i
+
+def max_not_coprime_not_divisible_by_min_divisor(n: int) -> int:
+    """Находит максимальное число < n, которое:
+       1) не взаимно просто с n
+       2) не делится на наименьший делитель n
     """
-    Возвращает максимальную цифру числа n, которая не делится на 3.
-    Если такой цифры нет, возвращает -1.
-    """
-    n = abs(n)  # работаем с положительным числом
-    max_digit = -1
-    
-    while n > 0:
-        digit = n % 10
-        if digit % 3 != 0 and digit > max_digit:
-            max_digit = digit
-        n //= 10
-    
-    return max_digit
+    n = abs(n)
+    min_div = smallest_divisor(n)
+
+    for k in range(n - 1, 0, -1):
+        if math.gcd(n, k) != 1 and k % min_div != 0:
+            return k
+    return 0
+
+def sum_digits_less_than_5(n: int) -> int:
+    """Возвращает сумму цифр числа n, меньших 5."""
+    return sum(int(d) for d in str(abs(n)) if int(d) < 5)
+
 number = int(input("Введите число: "))
 
-result = max_d(number)
+max_number = max_not_coprime_not_divisible_by_min_divisor(number)
+sum_digits = sum_digits_less_than_5(number)
 
-if result == -1:
-    print("Цифр, не делящихся на 3, нет.")
-else:
-    print("Максимальная цифра, не делящаяся на 3:", result)
+result = max_number * sum_digits
+
+print("Максимальное подходящее число:", max_number)
+print("Сумма цифр < 5:", sum_digits)
+print("Произведение:", result)
