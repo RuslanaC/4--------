@@ -1,25 +1,31 @@
-# Задаие 11
+# Задаие 12
+from collections import Counter
 lines = []
 n = int(input("Сколько строк хотите ввести? "))
-
 for i in range(n):
     line = input(f"Введите строку {i+1}: ")
     lines.append(line)
 
-vowels = set("аеёиоуыэюяaeiouAEIOU")
-consonants = set("бвгджзйклмнпрстфхцчшщbcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ")
+# Собираем все символы из строк, чтобы посчитать частоту в "алфавите текста"
+all_text = ''.join(lines)
+alphabet_counter = Counter(all_text)
 
-def consonant_vowel_diff(s: str) -> int:
+def max_char_squared_freq(line: str) -> int:
     """
-    Вычисляет разницу: количество согласных - количество гласных
+    Возвращает квадрат частоты самого часто встречающегося символа в строке
+    относительно его встречаемости во всём тексте.
     """
-    c_count = sum(1 for c in s if c in consonants)
-    v_count = sum(1 for c in s if c in vowels)
-    return c_count - v_count
+    if not line:
+        return 0
+    line_counter = Counter(line)
 
-lines_sorted = sorted(lines, key=consonant_vowel_diff)# Сортировка по возрастанию разницы
+    max_char = max(line_counter, key=lambda c: line_counter[c])  # Находим символ с наибольшей частотой в строке
+    freq_in_alphabet = alphabet_counter[max_char] # Частота этого символа во всём тексте (алфавите)
+    return freq_in_alphabet ** 2 # Квадрат частоты
 
-print("\nСтроки, отсортированные по разнице (согласные - гласные):")
+# Сортировка по возрастанию квадрата частоты самого частого символа
+lines_sorted = sorted(lines, key=max_char_squared_freq)
+
+print("\nСтроки, отсортированные по критерию квадратичной встречаемости:")
 for line in lines_sorted:
-    diff = consonant_vowel_diff(line)
-    print(f"{line} (разница: {diff})")
+    print(line, f"(кв. частота: {max_char_squared_freq(line)})")
