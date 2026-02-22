@@ -1,40 +1,28 @@
-# Задаие 13
+# Задаие 14
 lines = []
-n = int(input("Сколько строчек хотите ввести? "))
+n = int(input("Сколько строк вы хотите ввести? "))
 for i in range(n):
     line = input(f"Введите строку {i+1}: ")
     lines.append(line)
 
-def quadratic_deviation(line: str) -> float:
+def average_mirror_triplets(line: str) -> float:
     """
-    Вычисляет квадратичное отклонение между наибольшим ASCII-кодом
-    символа и разницей ASCII-кодов зеркально расположенных символов.
+    Считает среднее количество зеркальных троек в строке.
+    Зеркальная тройка: символы [i], [i+1], [i+2], где [i] == [i+2]
     """
-    if not line:
+    if len(line) < 3:
         return 0.0
+    count = 0
+    total = len(line) - 2  # всего возможных троек
+    for i in range(total):
+        if line[i] == line[i + 2]:
+            count += 1
+    return count / total  # среднее количество
 
-    max_ascii = max(ord(c) for c in line)
-    n = len(line)
-    deviations = []
+# Сортировка строк по возрастанию среднего количества зеркальных троек
+lines_sorted = sorted(lines, key=average_mirror_triplets)
 
-    for i in range(n // 2):
-        left = ord(line[i])
-        right = ord(line[n - 1 - i])
-        diff = abs(left - right)
-        deviations.append((max_ascii - diff) ** 2)
-
-    # Если длина строки нечётная, можно добавить средний символ (или пропустить)
-    if n % 2 == 1:
-        mid = ord(line[n // 2])
-        deviations.append((max_ascii - mid) ** 2)
-
-    # Среднее квадратичное отклонение
-    return sum(deviations) / len(deviations)
-
-# Сортировка строк по возрастанию квадратичного отклонения
-lines_sorted = sorted(lines, key=quadratic_deviation)
-
-# Вывод
-print("\nСтроки, отсортированные по критерию квадратичного отклонения:")
+print("\nСтроки, отсортированные по среднему количеству зеркальных троек:")
 for line in lines_sorted:
-    print(line, f"(квадратичное отклонение: {quadratic_deviation(line):.2f})")
+    avg = average_mirror_triplets(line)
+    print(f"{line} (среднее зеркальных троек: {avg:.2f})")
