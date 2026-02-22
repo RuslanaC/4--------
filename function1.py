@@ -1,5 +1,4 @@
-# Задаие 3
-text = input("Введите строку: ")
-words = text.strip().split()
-count = len(words)
-print("Количество слов:", count)
+# Задаие 4
+number = input("Введите натуральное число: ")
+unique_digits = set(number)
+print("Количество различных цифр:", len(unique_digits))
