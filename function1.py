@@ -1,28 +1,20 @@
-# Задаие 14
-lines = []
-n = int(input("Сколько строк вы хотите ввести? "))
-for i in range(n):
-    line = input(f"Введите строку {i+1}: ")
-    lines.append(line)
+# Задаие 16
+arr = list(map(int, input("Введите массив через пробел: ").split()))
 
-def average_mirror_triplets(line: str) -> float:
-    """
-    Считает среднее количество зеркальных троек в строке.
-    Зеркальная тройка: символы [i], [i+1], [i+2], где [i] == [i+2]
-    """
-    if len(line) < 3:
-        return 0.0
-    count = 0
-    total = len(line) - 2  # всего возможных троек
-    for i in range(total):
-        if line[i] == line[i + 2]:
-            count += 1
-    return count / total  # среднее количество
+a = int(input("Введите начало интервала (a): "))
+b = int(input("Введите конец интервала (b): "))
 
-# Сортировка строк по возрастанию среднего количества зеркальных троек
-lines_sorted = sorted(lines, key=average_mirror_triplets)
-
-print("\nСтроки, отсортированные по среднему количеству зеркальных троек:")
-for line in lines_sorted:
-    avg = average_mirror_triplets(line)
-    print(f"{line} (среднее зеркальных троек: {avg:.2f})")
+# Проверка корректности интервала
+if a < 0 or b >= len(arr) or a > b:
+    print("Некорректный интервал!")
+else:
+    # Извлекаем подмассив по интервалу
+    sub_arr = arr[a:b+1]
+    
+    # Находим минимальный элемент в подмассиве
+    min_val = min(sub_arr)
+    
+    # Считаем количество минимальных элементов
+    count = sub_arr.count(min_val)
+    print(f"Минимальный элемент в интервале: {min_val}")
+    print(f"Количество минимальных элементов в интервале: {count}")
