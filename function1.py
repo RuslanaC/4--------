@@ -1,8 +1,4 @@
-# Задаие 7
-import string
+# Задаие 8
 text = input("Введите строку: ")
-text_lower = text.lower()
-all_letters = set(string.ascii_lowercase)# Все латинские буквы
-used_letters = set(c for c in text_lower if c in all_letters)# Буквы, которые встречаются в строке
-unused_letters = sorted(all_letters - used_letters)# Буквы, которых нет в строке
-print("Незадействованные латинские буквы:", ''.join(unused_letters))
+count = sum(1 for c in text if c.isdigit() and int(c) > 5)
+print("Количество цифр, больше 5:", count)
