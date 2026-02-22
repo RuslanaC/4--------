@@ -1,7 +1,17 @@
-# Задаие 18
-arr = list(map(int, input("Введите массив через пробел: ").split()))
-positives = [x for x in arr if x > 0]  # Разделяем положительные и отрицательные элементы
-negatives = [x for x in arr if x < 0]
-result = positives + negatives  # Объединяем список
-print("Массив с положительными элементами сначала, отрицательными потом:")
-print(result)
+# Задаие 19
+arr = list(map(int, input("Введите список чисел через пробел: ").split()))
+count = 0
+n = len(arr)
+# Проверяем каждый элемент, можно ли его представить как сумму двух других
+for i in range(n):
+    found = False
+    for j in range(n):
+        for k in range(j + 1, n):
+            if i != j and i != k and arr[i] == arr[j] + arr[k]:
+                found = True
+                break
+        if found:
+            break
+    if found:
+        count += 1
+print("Количество элементов, которые можно получить как сумму двух других:", count)
